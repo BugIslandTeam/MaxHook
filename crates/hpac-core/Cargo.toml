@@ -1,0 +1,29 @@
+[package]
+name = "hpac-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ed25519-dalek.workspace = true
+hex.workspace = true
+hpac-crypto.workspace = true
+hpac-packets.workspace = true
+hpac-utils.workspace = true
+hpac-wire.workspace = true
+itoa.workspace = true
+parking_lot.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+rmp-serde.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+x25519-dalek.workspace = true
+zeroize.workspace = true

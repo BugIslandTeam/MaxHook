@@ -1,0 +1,113 @@
+[workspace]
+resolver = "3"
+members = [
+    ".",
+    "crates/hpac-utils",
+    "crates/hpac-crypto",
+    "crates/hpac-wire",
+    "crates/hpac-packets",
+    "crates/hpac-core",
+    "crates/hpac-collectors-abstraction",
+    "crates/hpac-runtime",
+    "crates/hpac-ffi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "warn"
+unimplemented = "warn"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+significant_drop_tightening = "allow"
+upper_case_acronyms = "allow"
+
+[workspace.dependencies]
+aho-corasick = "1.1"
+base64 = "0.23"
+chacha20 = "0.10.2"
+chacha20poly1305 = "0.11.0"
+crc32fast = "1.5"
+ed25519-dalek = { version = "3.0.0", features = ["rand_core"] }
+flate2 = "1.1"
+hex = "0.4"
+hmac = "0.13.0"
+itoa = "1.0"
+parking_lot = "0.13"
+rand = "0.10.4"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rmp-serde = "1.3"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11.2"
+smbios-lib = "0.9"
+subtle = "2.6"
+thiserror = "2.0"
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "rt-multi-thread", "time", "net"] }
+x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
+zeroize = "1.9"
+
+hpac-utils = { path = "crates/hpac-utils" }
+hpac-crypto = { path = "crates/hpac-crypto" }
+hpac-wire = { path = "crates/hpac-wire" }
+hpac-packets = { path = "crates/hpac-packets" }
+hpac-core = { path = "crates/hpac-core" }
+hpac-collectors-abstraction = { path = "crates/hpac-collectors-abstraction" }
+hpac-runtime = { path = "crates/hpac-runtime", default-features = false }
+hpac-ffi = { path = "crates/hpac-ffi", default-features = false }
+
+[package]
+name = "hpac"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "hpac"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+hpac-collectors-abstraction.workspace = true
+hpac-core.workspace = true
+hpac-crypto.workspace = true
+hpac-ffi.workspace = true
+hpac-packets.workspace = true
+hpac-runtime.workspace = true
+hpac-utils.workspace = true
+hpac-wire.workspace = true
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+debug = false
+overflow-checks = false
+incremental = false
+panic = "unwind"
+
+[profile.release.build-override]
+opt-level = 3

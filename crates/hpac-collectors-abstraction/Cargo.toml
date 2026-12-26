@@ -1,0 +1,13 @@
+[package]
+name = "hpac-collectors-abstraction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aho-corasick.workspace = true
+hpac-packets.workspace = true
+hpac-utils.workspace = true
