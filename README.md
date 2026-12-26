@@ -1,0 +1,2 @@
+# MaxHook
+HeyPixel NativeAntiCheat
